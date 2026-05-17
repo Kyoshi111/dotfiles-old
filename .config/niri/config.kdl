@@ -409,7 +409,7 @@ layout {
     default-column-width { proportion 0.5; }
 
     border {
-        //off
+        on
         width 1
     }
 
