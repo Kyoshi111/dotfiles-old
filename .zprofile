@@ -2,7 +2,7 @@
 #     exec uwsm start hyprland.desktop
 # fi
 
-if [ "$(tty)" = "/dev/tty1" ]; then
-    exec niri --session
-fi
+# if [ "$(tty)" = "/dev/tty1" ]; then
+#     exec niri --session
+# fi
 

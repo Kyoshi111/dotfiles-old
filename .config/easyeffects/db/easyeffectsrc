@@ -13,7 +13,7 @@ visiblePlugin=rnnoise#1
 [StreamOutputs]
 mostUsedPresets=Default,Mono
 outputDevice=alsa_output.pci-0000_0c_00.4.analog-stereo
-usedPresets=Mono:5,Default:6
+usedPresets=Mono:6,Default:12
 visiblePage=pluginsPage
 
 [Style]
@@ -23,5 +23,4 @@ forceBreezeTheme=false
 height=1047
 lastLoadedInputPreset=Default
 visiblePage=inputPage
-visiblePipeWirePage=testSignalsPage
 width=958

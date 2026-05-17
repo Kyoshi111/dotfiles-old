@@ -1,6 +1,5 @@
 {
     "extensions.autoUpdate": "onlyEnabledExtensions",
-    "workbench.colorTheme": "Catppuccin Mocha",
     "color-highlight.languages": [
         "*"
     ],
@@ -8,23 +7,30 @@
     "editor.fontFamily": "'JetBrainsMono Nerd Font', 'Droid Sans Mono', 'monospace', monospace",
     "editor.fontLigatures": true,
     "git.autofetch": true,
-    "workbench.iconTheme": "catppuccin-mocha",
+    "workbench.iconTheme": "catppuccin-latte",
+    "workbench.preferredDarkColorTheme": "Catppuccin Mocha",
+    "workbench.preferredLightColorTheme": "Catppuccin Latte",
     "python.analysis.typeCheckingMode": "basic",
     "containers.containerClient": "com.microsoft.visualstudio.containers.docker",
     "containers.orchestratorClient": "com.microsoft.visualstudio.orchestrators.dockercompose",
     "docker.extension.enableComposeLanguageServer": false,
     "[kdl]": {},
     "[python]": {
-        "editor.defaultFormatter": "charliermarsh.ruff",
-        "editor.formatOnPaste": true,
         "editor.formatOnSave": true,
         "editor.codeActionsOnSave": {
             "source.fixAll": "explicit",
             "source.organizeImports": "explicit"
-        }
+        },
+        "editor.defaultFormatter": "charliermarsh.ruff"
     },
     "files.exclude": {
         "**/__pycache__": true
     },
     "files.autoSave": "onFocusChange",
+    "cSpell.language": "en,ru",
+    "cSpell.userWords": [
+        "Kyoshi"
+    ],
+    "window.autoDetectColorScheme": true,
+    "explorer.confirmDelete": false,
 }

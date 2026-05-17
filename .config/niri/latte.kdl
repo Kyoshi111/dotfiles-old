@@ -1,0 +1,21 @@
+cursor {
+    xcursor-theme "catppuccin-mocha-light-cursors"
+}
+
+layout {   
+    background-color "#eff1f5"
+
+    border {
+        active-color "#8839ef"
+        inactive-color "#eff1f5"
+        urgent-color "#d20f39"
+    }
+
+    focus-ring {
+        active-color "#8839ef"
+    }
+}
+
+overview {
+    backdrop-color "#dce0e8"
+}

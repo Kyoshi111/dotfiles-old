@@ -106,6 +106,8 @@ export ARCHFLAGS="-arch $(uname -m)"
 export MANPAGER="sh -c 'sed -u -e \"s/\\x1B\[[0-9;]*m//g; s/.\\x08//g\" | bat -p -lman'"
 
 alias ls=lsd
+alias p=paru
+alias f=flatpak
 
 export FZF_DEFAULT_OPTS=" \
 --color=bg+:#313244,bg:#1E1E2E,spinner:#F5E0DC,hl:#F38BA8 \

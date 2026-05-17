@@ -1,126 +1,84 @@
-// -*- mode: jsonc -*-
 {
-	"height": 6,
-	"width": 1920,
-	"margin": 0,
+    "height": 6,
+    "width": 1920,
+    "margin": 0,
 
-	"modules-left": ["niri/workspaces", "niri/window"],
-	"modules-center": ["clock"],
-	"modules-right": ["tray", "niri/language", "custom/microphone", "pulseaudio", "custom/zapret", "custom/swaync"],
+    "modules-left": ["niri/workspaces", "niri/window"],
+    "modules-center": ["clock"],
+    "modules-right": ["tray", "niri/language", "custom/microphone", "pulseaudio", "custom/zapret", "battery", "custom/swaync"],
 
-	"hyprland/workspaces": {
-		"format": "{name}{icon}",
-		"on-click": "activate",
-		"format-icons": {
-			//"1": "󰲡",
-			//"2": "󰲣",
-			//"3": "󰲥",
-			//"4": "󰲧",
-			//"5": "󰲩",
-			//"6": "󰲫",
-			//"7": "󰲭",
-			//"8": "󰲯",
-			//"9": "󰲱",
-			//"10": "󰿭",
-			"urgent": "",
-			"active": "",
-			"default": "",
-		},
-		"tooltip": false,
-		"on-scroll-up": "hyprctl dispatch workspace e-1",
-    	"on-scroll-down": "hyprctl dispatch workspace e+1",
+    "niri/workspaces": {
+        "spacing": 0,
+        "format": "{icon}",
+        "format-icons": {
+            "urgent": "",
+            "active": "",
+            "default": "",
+        },
+    },
 
-	},
+    "niri/window": {
+        "format": "{title}"
+    },
 
-	"hyprland/window": {
-		"format": "{title}",
-		"separate-outputs": false,
-	},
+    "tray": {
+        "icon-size": 13,
+        "spacing": 10,
+        "show-passive-items": true,
+    },
 
-	"hyprland/language": {
-		"format": "<span color='#cba6f7'>󰌏</span> {}",
-		"format-en": "EN",
-		"format-ru": "RU",
-		"on-click": "hyprctl switchxkblayout cooler-master-technology-inc.-gaming-mech-kb next",
-	},
-
-	"niri/workspaces": {
-		"format": "{name}{icon}",
-		"format-icons": {
-			"urgent": "",
-			"active": "",
-			"default": "",
-		},
-	},
-
-	"niri/window": {
-		"format": "{title}"
-	},
-
-	"tray": {
-		"icon-size": 13,
-		"spacing": 10
-	},
-
-	"niri/language": {
-		"format": "<span color='#cba6f7'>󰌏</span> {}",
-		"format-en": "EN",
-		"format-ru": "RU",
-	},
+    "niri/language": {
+        "format": "{}",
+        "format-en": "en",
+        "format-ru": "ru",
+    },
     
-	"pulseaudio": {
-		"scroll-step": 5,
-		"format": "<span color='#cba6f7'>{icon}</span> {volume}%",
-		"format-icons": {
-			"default": ["", "", ""],
-			"alsa_output.pci-0000_0c_00.4.analog-stereo": "",
-			"alsa_output.pci-0000_0a_00.1.hdmi-stereo": "󰽟",
-		},
-		"on-click": "pactl-swap-default-sink",
-		"on-click-right": "pwvucontrol",
-		//"on-click-right": "flatpak run com.github.wwmm.easyeffects",
-		//"on-click-middle":"systemctl restart --user pipewire.service",
-		"tooltip": false
-	},
+    "pulseaudio": {
+        "scroll-step": 5,
+        "format": "{icon} {volume}%",
+        "format-icons": {
+            "default": ["", "", ""],
+            "alsa_output.pci-0000_0c_00.4.analog-stereo": "",
+            "alsa_output.pci-0000_0a_00.1.hdmi-stereo": "󰽟",
+        },
+        "on-click": "pactl-swap-default-sink",
+        "on-click-right": "pwvucontrol",
+        "tooltip": false
+    },
 
-	"clock": {
-		"interval": 1,
-		"format": "<span color='#cba6f7'></span> {:%H:%M:%S}",
-		"tooltip-format": "<big><span color='#cdd6f4'>{:%Y %B}</span></big>\n<tt><small>{calendar}</small></tt>",
-		"format-alt": "<span color='#eba0ac'></span> {:%Y-%m-%d}",
+    "clock": {
+        "interval": 1,
+        "format": "{:%H:%M:%S - %d.%m.%Y}",
+        "on-click": "gsimplecal",
+        "tooltip": false,
+    },
 
-        "calendar": {
-                    "mode"          : "month",
-                    "mode-mon-col"  : 3,
-                    "weeks-pos"     : "right",
-                    "on-scroll"     : 1,
-                    "format": {
-                              "months":     "<span color='#cdd6f4'><b>{}</b></span>",
-                              "days":       "<span color='#cdd6f4'><b>{}</b></span>",
-                              "weeks":      "<span color='#f5c2e7'><b>W{}</b></span>",
-                              "weekdays":   "<span color='#f5c2e7'><b>{}</b></span>",
-                              "today":      "<span color='#eba0ac'><b><u>{}</u></b></span>"
-                              }
-                    },
-        "actions":  {
-                    "on-click-right": "mode",
-                    "on-click-forward": "tz_up",
-                    "on-click-backward": "tz_down",
-                    "on-scroll-up": "shift_up",
-                    "on-scroll-down": "shift_down"
-                    }
-	},
+    "custom/microphone": {
+        "exec": "pactl list sources | grep 'State: RUNNING' -A 1 | grep 'easyeffects_source' > /dev/null && echo ",
+        "restart-interval": 1,
+    },
 
-	"custom/microphone": {
-		"exec": "pactl list sources | grep 'State: RUNNING' -A 1 | grep 'easyeffects_source' > /dev/null && echo ",
-		"restart-interval": 1,
-	},
+    "custom/swaync": {
+        "exec": "if [ $(swaync-client -D) = 'true' ]; then echo '󰪑'; else if [ $(swaync-client -c) -gt 0 ]; then echo '󰅸'; else echo '󰂜'; fi; fi",
+        "restart-interval": 1,
+        "on-click": "swaync-client -t",
+    },
 
-	"custom/swaync": {
-		"exec": "if [ $(swaync-client -D) = 'true' ]; then echo '󰪑'; else if [ $(swaync-client -c) -gt 0 ]; then echo '󰅸'; else echo '󰂜'; fi; fi",
-		"restart-interval": 1,
-		"on-click": "swaync-client -t",
-	},
+    "battery": {
+        "bat": "BAT0",
+        "states": {
+        "warning": 60,
+        "critical": 30,
+        "pizdec": 5
+        },
+        "interval": 1,
+        "format": "{icon} {capacity}%",
+        "format-icons": {
+        "default": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+        "charging": ["󰢟", "󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"]
+        }
+    },
 
-	"escape": true,
+
+    "escape": true,
 }

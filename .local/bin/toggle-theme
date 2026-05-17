@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+
+set_theme() {
+    local theme="$1"   # mocha или latte
+    local mode="$2"    # dark или light
+
+    echo "Switching to $theme theme ($mode)..."
+
+    gsettings set org.gnome.desktop.interface color-scheme "prefer-${mode}"
+    gsettings set org.gnome.desktop.interface gtk-theme "catppuccin-${theme}-mauve-standard"
+    gsettings set org.gnome.desktop.interface icon-theme "Papirus-${mode^}"
+
+    kvantummanager --set "catppuccin-${theme}-mauve"
+
+    ln -sf "${theme}.kdl" ~/.config/niri/theme.kdl
+
+    ln -sf "${theme}.css" ~/.config/waybar/colors.css
+    pkill waybar
+    niri msg action spawn -- waybar
+
+    ln -sf "catppuccin-${theme}.toml" ~/.config/alacritty/colors.toml
+    touch ~/.config/alacritty/alacritty.toml
+
+    ln -sf "btop_${theme}.conf" ~/.config/btop/btop.conf
+    killall -SIGUSR2 btop
+
+    ln -sf "catppuccin-${theme}.css" ~/.config/swaync/style.css
+    swaync-client --reload-css
+
+    ln -sf "fuzzel_${theme}.ini" ~/.config/fuzzel/fuzzel.ini
+
+    ln -sf "config_${theme}" ~/.config/bat/config
+
+    ln -sf "${theme}.yaml" ~/.config/lsd/colors.yaml
+
+    ln -sf "settings_${theme}.json" ~/.config/micro/settings.json
+
+    ln -sf "config_${theme}" ~/.config/swaylock/config
+}
+
+CURRENT=$(gsettings get org.gnome.desktop.interface color-scheme | tr -d "'")
+
+if [ "$CURRENT" = "prefer-light" ] || [ "$CURRENT" = "default" ]; then
+    set_theme mocha dark
+else
+    set_theme latte light
+fi

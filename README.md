@@ -1,7 +1,7 @@
 # theme and icons
 ```shell
-yay -S papirus-icon-theme papirus-folders-catppuccin-git catppuccin-cursors-mocha
-papirus-folders -C cat-mocha-lavender --theme Papirus-Dark
+yay -S papirus-icon-theme papirus-folders-catppuccin-git catppuccin-cursors-mocha catppuccin-cursors-latte
+papirus-folders -C cat-mocha-mauve --theme Papirus-Dark
 
 sudo ln -s /usr/share/themes/catppuccin-mocha-mauve-standard+default /usr/share/themes/catppuccin-mocha-mauve-standard
 ```

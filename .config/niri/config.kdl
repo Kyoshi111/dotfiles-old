@@ -1,9 +1,6 @@
 spawn-sh-at-startup "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
 spawn-sh-at-startup "dbus-update-activation-environment --systemd --all"
 
-spawn-sh-at-startup "gsettings set org.gnome.desktop.interface gtk-theme catppuccin-mocha-mauve-standard"
-spawn-sh-at-startup "gsettings set org.gnome.desktop.interface icon-theme Papirus-Dark"
-
 spawn-sh-at-startup "docker stop $(docker ps -aq)"
 
 spawn-sh-at-startup "~/.local/bin/set-random-wallpaper"
@@ -17,21 +14,19 @@ spawn-at-startup "zen-browser"
 
 screenshot-path "~/pictures/screenshots/%Y-%m-%d_%H-%M-%S.png"
 
+include "theme.kdl"
+
 environment {
   //PATH "$HOME/.local/bin:$PATH"
     GTK_USE_PORTAL "1"
     GDK_DEBUG "portals"
-    LIBVA_DRIVER_NAME "nvidia"
-    __GLX_VENDOR_LIBRARY_NAME "nvidia"
     XDG_SESSION_TYPE "wayland"
     XDG_CURRENT_DESKTOP "niri"
     XDG_SESSION_DESKTOP "niri"
     QT_AUTO_SCREEN_SCALE_FACTOR "1"
     QT_QPA_PLATFORM "wayland;xcb"
     QT_STYLE_OVERRIDE "kvantum"
-    XCURSOR_SIZE "24"
-    XCURSOR_THEME "catppuccin-mocha-dark-cursors"
-    QS_ICON_THEME "Papirus-Dark"
+    QT_QPA_PLATFORMTHEME "gtk3"
 }
 
 window-rule {
@@ -69,6 +64,11 @@ window-rule {
     max-height 1
 }
 
+window-rule {
+    match app-id="gsimplecal"
+    default-floating-position x=0 y=0 relative-to="top"
+}
+
 debug {
   honor-xdg-activation-with-invalid-serial
 }
@@ -80,7 +80,6 @@ layer-rule {
 }
 
 cursor {
-    xcursor-theme "catppuccin-mocha-dark-cursors"
     xcursor-size 24
 }
 
@@ -90,7 +89,9 @@ binds {
     Mod+Return hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty"; }
     //Mod+Space { spawn "qs" "-c" "noctalia-shell" "ipc" "call" "launcher" "toggle"; }
     Mod+Space { spawn "fuzzel"; }
+    Mod+E { spawn "nautilus"; }
     Mod+Pause { spawn-sh "~/.local/bin/pactl-swap-default-sink"; }
+    Mod+T { spawn-sh "~/.local/bin/toggle-theme"; }
     // Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
@@ -381,9 +382,6 @@ input {
         numlock
     }
 
-    touchpad {
-    }
-
     mouse {
     }
 
@@ -394,13 +392,6 @@ input {
     disable-power-key-handling
 }
 
-output "HDMI-A-1" {
-    mode "1920x1080@100.000"
-    scale 1
-    transform "normal"
-    position x=0 y=0
-}
-
 layout {
     gaps 0
 
@@ -408,7 +399,6 @@ layout {
     }
     
     center-focused-column "never"
-    background-color "#1e1e2e"
 
     preset-column-widths {
         proportion 0.33333
@@ -421,23 +411,15 @@ layout {
     border {
         //off
         width 1
-        active-color "#cba6f7"
-        inactive-color "#1e1e2e"
-        urgent-color "#f38ba8"
     }
 
     focus-ring {
         off
         width 1
-        active-color "#cba6f7"
     }
 
     shadow {
     }
-}
-
-overview {
-    backdrop-color "#11111b"
 }
 
 hotkey-overlay {
