@@ -1,0 +1,37 @@
+imports = ["themes/catppuccin.toml"]
+
+[general]
+font-sans = "Noto Sans"
+font-mono = "JetBrainsMonoNL Nerd Font"
+
+[bar]
+scale = 0.75
+
+[[bar.layout]]
+monitor = "*"
+show = true
+left = [
+    "dashboard",
+    "niri-workspaces",
+    "window-title",
+]
+center = ["clock"]
+right = [
+    "weather",
+    "systray",
+    "volume",
+    "notifications",
+]
+
+[modules.clock]
+format = "%H:%M:%S"
+dropdown-show-seconds = true
+
+[modules.weather]
+location = "Petrozavodsk"
+
+[modules.systray]
+blacklist = ["TG WS Proxy"]
+
+[osd]
+enabled = false

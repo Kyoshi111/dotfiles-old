@@ -3,13 +3,17 @@ spawn-sh-at-startup "dbus-update-activation-environment --systemd --all"
 
 spawn-sh-at-startup "docker stop $(docker ps -aq)"
 
+spawn-sh-at-startup "systemctl --user start hyprpolkitagent"
+
 spawn-sh-at-startup "~/.local/bin/set-random-wallpaper"
 spawn-sh-at-startup "swaybg -i ~/pictures/wallpapers/bg.png"
 
 spawn-sh-at-startup "easyeffects --gapplication-service"
 spawn-sh-at-startup "~/.local/bin/restart-firefly-luciferin-from-niri"
 
-spawn-at-startup "waybar"
+//spawn-at-startup "waybar"
+
+spawn-sh-at-startup "wayle panel start"
 spawn-at-startup "zen-browser"
 
 screenshot-path "~/pictures/screenshots/%Y-%m-%d_%H-%M-%S.png"
@@ -17,7 +21,6 @@ screenshot-path "~/pictures/screenshots/%Y-%m-%d_%H-%M-%S.png"
 include "theme.kdl"
 
 environment {
-  //PATH "$HOME/.local/bin:$PATH"
     GTK_USE_PORTAL "1"
     GDK_DEBUG "portals"
     XDG_SESSION_TYPE "wayland"

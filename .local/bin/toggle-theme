@@ -15,8 +15,8 @@ set_theme() {
     ln -sf "${theme}.kdl" ~/.config/niri/theme.kdl
 
     ln -sf "${theme}.css" ~/.config/waybar/colors.css
-    pkill waybar
-    niri msg action spawn -- waybar
+    #pkill waybar
+    #niri msg action spawn -- waybar
 
     ln -sf "catppuccin-${theme}.toml" ~/.config/alacritty/colors.toml
     touch ~/.config/alacritty/alacritty.toml
@@ -24,8 +24,8 @@ set_theme() {
     ln -sf "btop_${theme}.conf" ~/.config/btop/btop.conf
     killall -SIGUSR2 btop
 
-    ln -sf "catppuccin-${theme}.css" ~/.config/swaync/style.css
-    swaync-client --reload-css
+    #ln -sf "catppuccin-${theme}.css" ~/.config/swaync/style.css
+    #swaync-client --reload-css
 
     ln -sf "fuzzel_${theme}.ini" ~/.config/fuzzel/fuzzel.ini
 
@@ -36,6 +36,9 @@ set_theme() {
     ln -sf "settings_${theme}.json" ~/.config/micro/settings.json
 
     ln -sf "config_${theme}" ~/.config/swaylock/config
+
+    ln -sf "catppuccin_${theme}.toml" ~/.config/wayle/themes/catppuccin.toml
+    touch ~/.config/wayle/config.toml
 }
 
 CURRENT=$(gsettings get org.gnome.desktop.interface color-scheme | tr -d "'")
