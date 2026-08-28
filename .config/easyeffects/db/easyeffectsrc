@@ -6,14 +6,15 @@ lastLoadedOutputPreset=Default
 inputDevice=alsa_input.pci-0000_0c_00.4.analog-stereo
 mostUsedPresets=Default
 plugins=rnnoise#1,equalizer#0,pitch#0,reverb#0
+useDefaultInputDevice=false
 usedPresets=Default:5
 visiblePage=pluginsPage
-visiblePlugin=rnnoise#1
+visiblePlugin=equalizer#0
 
 [StreamOutputs]
 mostUsedPresets=Default,Mono
-outputDevice=alsa_output.pci-0000_0a_00.1.hdmi-stereo
-usedPresets=Mono:6,Default:12
+outputDevice=alsa_output.pci-0000_0c_00.4.analog-stereo
+usedPresets=Mono:11,Default:17
 visiblePage=pluginsPage
 
 [Style]

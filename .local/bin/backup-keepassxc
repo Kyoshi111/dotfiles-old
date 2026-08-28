@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -e
+
+SOURCE="$HOME/documents/keepassxc"
+REMOTE="gdrive:keepassxc"
+
+rclone copy -c \
+    "$SOURCE/Passwords.kdbx" \
+    "$REMOTE"
+
+rclone copy -c \
+    "$SOURCE/Passwords.keyx" \
+    "$REMOTE"

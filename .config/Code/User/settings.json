@@ -1,5 +1,5 @@
 {
-    "extensions.autoUpdate": "onlyEnabledExtensions",
+    "extensions.autoUpdate": "on",
     "color-highlight.languages": [
         "*"
     ],

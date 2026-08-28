@@ -1,0 +1,6 @@
+[Unit]
+Description=Backup KeePassXC database to Google Drive
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/backup-keepassxc

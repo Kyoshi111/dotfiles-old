@@ -1,0 +1,9 @@
+[Unit]
+Description=Run KeePassXC backup every hour
+
+[Timer]
+OnBootSec=5m
+OnUnitActiveSec=1h
+
+[Install]
+WantedBy=timers.target

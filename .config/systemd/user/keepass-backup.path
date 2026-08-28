@@ -1,0 +1,8 @@
+[Unit]
+Description=Watch KeePassXC database
+
+[Path]
+PathChanged=%h/documents/keepassxc/Passwords.kdbx
+
+[Install]
+WantedBy=default.target
