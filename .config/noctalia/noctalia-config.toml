@@ -1,0 +1,77 @@
+[bar.default]
+center = [ "active_window" ]
+concave_edge_corners = false
+end = [ "tray", "privacy", "notifications", "clipboard", "keyboard_layout", "volume", "clock", "control-center", "session" ]
+margin_ends = 0
+padding = 4
+panel_overlap = 0
+radius = 0
+shadow = false
+start = [ "workspaces", "cpu", "sysmon", "ram" ]
+thickness = 20
+
+[calendar]
+
+[control_center.calendar]
+show_events_card = false
+
+[hooks]
+started = "noctalia msg wallpaper-random"
+theme_mode_changed = "noctalia msg wallpaper-random"
+
+[lockscreen_widgets]
+enabled = false
+schema_version = 2
+widget_order = [ "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@DVI-D-1" ]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+
+[shell]
+corner_radius_scale = 0.0
+show_close_buttons = false
+telemetry_enabled = true
+umbriel_audio_provider_enabled = true
+
+    [shell.screenshot]
+    annotate = true
+    directory = "/home/kyoshi/pictures/screenshots"
+    filename_pattern = "%Y-%m-%d_%H:%M:%S"
+    region_modifier = "space"
+    remember_last_region = true
+    show_cursor = true
+
+[theme]
+builtin = "Catppuccin"
+community_palette = "Oxocarbon"
+mode = "dark"
+source = "builtin"
+wallpaper_scheme = "m3-content"
+
+    [theme.templates]
+    builtin_ids = [ "luciole", "umbriel" ]
+
+[wallpaper]
+directory_dark = "/home/kyoshi/pictures/wallpapers/dark"
+directory_light = "/home/kyoshi/pictures/wallpapers/light"
+
+
+[widget.active_window]
+max_length = 800
+
+[widget.clock]
+font_scale = 0.98
+format = "{:%H:%M:%S}"
+
+[widget.cpu]
+visualization = "none"
+
+[widget.ram]
+visualization = "none"
+
+[widget.sysmon]
+stat = "gpu_usage"
+visualization = "none"
