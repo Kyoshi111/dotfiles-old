@@ -6,7 +6,7 @@ systemctl --user restart xdg-desktop-portal
 flatpak kill org.dpsoftware.FireflyLuciferin
 flatpak run org.dpsoftware.FireflyLuciferin 1>/dev/null 2>/dev/null &
 
-sleep 10
+sleep 60
 
-echo -e '[preferred]\norg.freedesktop.impl.portal.ScreenCast=wlr' > ~/.config/xdg-desktop-portal/portals.conf
+echo -e '[preferred]\norg.freedesktop.impl.portal.ScreenCast=gnome' > ~/.config/xdg-desktop-portal/portals.conf
 systemctl --user restart xdg-desktop-portal

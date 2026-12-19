@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+
+LEFT="Acer Technologies P206HV LQM0C0034001"
+RIGHT="Microstep MSI MP251 PC2M334501645"
+
+# Если Zen не запущен — запускаем.
+if ! pgrep -x zen-bin >/dev/null; then
+    zen-browser &
+fi
+
+# Ждём хотя бы два окна Zen.
+while [ "$(niri msg -j windows | jq '[.[] | select(.app_id=="zen")] | length')" -lt 2 ]; do
+    sleep 0.1
+done
+
+mapfile -t ids < <(
+    niri msg -j windows |
+    jq -r '
+        map(select(.app_id=="zen"))
+        | sort_by(.id)
+        | .[].id
+    '
+)
+
+# Первое окно -> левый монитор.
+niri msg action focus-window --id "${ids[0]}"
+niri msg action move-window-to-monitor "$LEFT"
+
+# Второе окно -> правый монитор.
+niri msg action focus-window --id "${ids[1]}"
+niri msg action move-window-to-monitor "$RIGHT"

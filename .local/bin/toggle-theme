@@ -37,8 +37,10 @@ set_theme() {
 
     ln -sf "config_${theme}" ~/.config/swaylock/config
 
-    ln -sf "catppuccin_${theme}.toml" ~/.config/wayle/themes/catppuccin.toml
-    touch ~/.config/wayle/config.toml
+    # ln -sf "catppuccin_${theme}.toml" ~/.config/wayle/themes/catppuccin.toml
+    # touch ~/.config/wayle/config.toml
+
+    noctalia msg theme-mode-set "$mode"
 }
 
 CURRENT=$(gsettings get org.gnome.desktop.interface color-scheme | tr -d "'")

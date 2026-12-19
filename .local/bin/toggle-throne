@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+
+export THRONE_ADDR=127.0.0.1:9095
+export THRONE_KEY_FILE="$HOME/.config/Throne/api-key"
+
+thronectl toggle

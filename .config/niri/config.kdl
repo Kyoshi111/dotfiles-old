@@ -3,20 +3,20 @@ spawn-sh-at-startup "dbus-update-activation-environment --systemd WAYLAND_DISPLA
 
 spawn-sh-at-startup "systemctl --user start hyprpolkitagent"
 
-spawn-sh-at-startup "~/.local/bin/set-random-wallpaper"
-spawn-sh-at-startup "swaybg -i ~/pictures/wallpapers/bg.png"
+// spawn-sh-at-startup "~/.local/bin/set-random-wallpaper"
+// spawn-sh-at-startup "swaybg -i ~/pictures/wallpapers/bg.png"
 
 spawn-sh-at-startup "easyeffects --gapplication-service"
 spawn-sh-at-startup "~/.local/bin/restart-firefly-luciferin-from-niri"
 
 //spawn-at-startup "waybar"
+// spawn-sh-at-startup "wayle panel start"
+spawn-at-startup "noctalia"
 
-spawn-sh-at-startup "wayle panel start"
-spawn-at-startup "zen-browser"
+spawn-sh-at-startup "~/.local/bin/zen-start"
 
 screenshot-path "~/pictures/screenshots/%Y-%m-%d_%H-%M-%S.png"
 
-include "theme.kdl"
 
 environment {
     GTK_USE_PORTAL "1"
@@ -70,6 +70,12 @@ window-rule {
     default-floating-position x=0 y=0 relative-to="top"
 }
 
+window-rule {
+    match app-id="CQ viewer"
+    default-column-width { proportion 1.0; }
+    default-window-height { proportion 1.0; }
+}
+
 debug {
   honor-xdg-activation-with-invalid-serial
 }
@@ -82,17 +88,19 @@ layer-rule {
 
 cursor {
     xcursor-size 24
+    xcursor-theme "catppuccin-mocha-dark-cursors"
 }
 
 binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
     Mod+Return hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty"; }
-    //Mod+Space { spawn "qs" "-c" "noctalia-shell" "ipc" "call" "launcher" "toggle"; }
-    Mod+Space { spawn "fuzzel"; }
+    // Mod+Space { spawn "fuzzel"; }
+    Mod+Space { spawn-sh "noctalia msg panel-toggle launcher"; }
     Mod+E { spawn "nautilus"; }
     Mod+Pause { spawn-sh "~/.local/bin/pactl-swap-default-sink"; }
     Mod+T { spawn-sh "~/.local/bin/toggle-theme"; }
+    Mod+Y { spawn-sh "~/.local/bin/toggle-throne"; }
     // Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
@@ -125,7 +133,7 @@ binds {
     // Open/close the Overview: a zoomed-out view of workspaces and windows.
     // You can also move the mouse into the top-left hot corner,
     // or do a four-finger swipe up on a touchpad.
-    Mod+Escape repeat=false { toggle-overview; }
+    Mod+Tab repeat=false { toggle-overview; }
 
     Mod+Q repeat=false { close-window; }
 
@@ -340,7 +348,7 @@ binds {
     //
     // The allow-inhibiting=false property can be applied to other binds as well,
     // which ensures niri always processes them, even when an inhibitor is active.
-    // Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+    Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
 
     // The quit action will show a confirmation dialog to avoid accidental exits.
     Mod+Shift+E { quit; }
@@ -384,9 +392,17 @@ input {
     }
 
     mouse {
+        accel-profile "flat"
+        accel-speed -1.0
     }
 
     trackpoint {
+    }
+
+    touchpad {
+        natural-scroll
+        tap
+        dwt // disable when typing
     }
 
     focus-follows-mouse max-scroll-amount="99%"
@@ -412,15 +428,23 @@ layout {
     border {
         on
         width 1
+
+        active-color "#cba6f7"
+        inactive-color "#1e1e2e"
+        urgent-color "#f38ba8"
     }
 
     focus-ring {
         off
         width 1
+
+        active-color "#cba6f7"
     }
 
     shadow {
     }
+
+    background-color "#1e1e2e"
 }
 
 hotkey-overlay {
@@ -428,3 +452,7 @@ hotkey-overlay {
 }
 
 prefer-no-csd
+
+overview {
+    backdrop-color "#11111b"
+}

@@ -7,7 +7,7 @@
     "editor.fontFamily": "'JetBrainsMono Nerd Font', 'Droid Sans Mono', 'monospace', monospace",
     "editor.fontLigatures": true,
     "git.autofetch": true,
-    "workbench.iconTheme": "catppuccin-latte",
+    "workbench.iconTheme": "catppuccin-mocha",
     "workbench.preferredDarkColorTheme": "Catppuccin Mocha",
     "workbench.preferredLightColorTheme": "Catppuccin Latte",
     "python.analysis.typeCheckingMode": "basic",
@@ -23,14 +23,36 @@
         },
         "editor.defaultFormatter": "charliermarsh.ruff"
     },
+    "python.terminal.activateEnvironment": false,
+    "notebook.formatOnSave.enabled": true,
+    "notebook.codeActionsOnSave": {
+        "notebook.source.fixAll": "explicit",
+        "notebook.source.organizeImports": "explicit"
+    },
     "files.exclude": {
         "**/__pycache__": true
     },
     "files.autoSave": "onFocusChange",
     "cSpell.language": "en,ru",
     "cSpell.userWords": [
-        "Kyoshi"
+        "Kyoshi",
+        "pyproject"
     ],
     "window.autoDetectColorScheme": true,
     "explorer.confirmDelete": false,
+    "chat.instructionsFilesLocations": {
+        ".github/instructions": true,
+        ".claude/rules": true,
+        "~/.copilot/instructions": true,
+        "~/.claude/rules": true,
+        "/tmp/postman-collections-post-response.instructions.md": true,
+        "/tmp/postman-collections-pre-request.instructions.md": true,
+        "/tmp/postman-folder-post-response.instructions.md": true,
+        "/tmp/postman-folder-pre-request.instructions.md": true,
+        "/tmp/postman-http-request-post-response.instructions.md": true,
+        "/tmp/postman-http-request-pre-request.instructions.md": true
+    },
+    "workbench.editorAssociations": {
+        "*.md": "vscode.markdown.editor"
+    },
 }

@@ -1,0 +1,8 @@
+[include]
+files = [
+    "common.toml",
+    "${HOST}.toml",
+]
+
+[include.optional]
+files = ["noctalia.toml"]

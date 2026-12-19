@@ -8,5 +8,5 @@ vadThres=95
 
 [sie][RNNoise#1]
 enableVad=true
-inputGain=-9.9
+inputGain=-11.5
 useStandardModel=false

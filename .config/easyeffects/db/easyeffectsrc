@@ -9,19 +9,19 @@ plugins=rnnoise#1,equalizer#0,pitch#0,reverb#0
 useDefaultInputDevice=false
 usedPresets=Default:5
 visiblePage=pluginsPage
-visiblePlugin=equalizer#0
+visiblePlugin=rnnoise#1
 
 [StreamOutputs]
 mostUsedPresets=Default,Mono
-outputDevice=alsa_output.pci-0000_0c_00.4.analog-stereo
-usedPresets=Mono:11,Default:17
+outputDevice=alsa_output.pci-0000_0a_00.1.hdmi-stereo
+usedPresets=Mono:12,Default:19
 visiblePage=pluginsPage
 
 [Style]
 forceBreezeTheme=false
 
 [Window]
-height=1043
+height=1058
 lastLoadedInputPreset=Default
 visiblePage=inputPage
 width=958

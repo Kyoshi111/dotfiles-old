@@ -1,0 +1,7 @@
+[output."Microstep MSI MP251 PC2M334501645"]
+mode = "1920x1080@100.000"
+position = [0, 0]
+
+[output."Acer Technologies P206HV LQM0C0034001"]
+mode = "1600x900@59.946"
+position = [-1600, 180]

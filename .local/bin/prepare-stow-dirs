@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+: "${HOME:?HOME is not set}"
+
+readonly directories=(
+    # ~/.config
+    ".config/Code/User"
+    ".config/gtk-3.0"
+    ".config/gtk-4.0"
+    ".config/heroic"
+    ".config/luciole"
+    ".config/mpv"
+    ".config/obs-studio"
+    ".config/qBittorrent"
+    ".config/systemd/user"
+    ".config/zen/asmmg4e7.Default (release)/chrome"
+
+    # ~/.local/share
+    ".local/share/applications"
+    ".local/share/icons/hicolor/16x16/apps"
+    ".local/share/icons/hicolor/24x24/apps"
+    ".local/share/icons/hicolor/32x32/apps"
+    ".local/share/icons/hicolor/48x48/apps"
+    ".local/share/icons/hicolor/64x64/apps"
+    ".local/share/icons/hicolor/96x96/apps"
+    ".local/share/icons/hicolor/128x128/apps"
+    ".local/share/icons/hicolor/192x192/apps"
+    ".local/share/icons/hicolor/256x256/apps"
+    ".local/share/krita"
+)
+
+printf 'Preparing Stow target directories under %s\n' "$HOME"
+
+for relative_dir in "${directories[@]}"; do
+    path="$HOME"
+
+    IFS='/' read -r -a components <<< "$relative_dir"
+
+    for component in "${components[@]}"; do
+        path="$path/$component"
+
+        if [[ -L "$path" ]]; then
+            printf 'ERROR: refusing to traverse symlink: %s\n' "$path" >&2
+            exit 1
+        fi
+
+        if [[ -e "$path" && ! -d "$path" ]]; then
+            printf 'ERROR: not a directory: %s\n' "$path" >&2
+            exit 1
+        fi
+    done
+
+    mkdir -p -- "$HOME/$relative_dir"
+    printf '  %s\n' "$HOME/$relative_dir"
+done
+
+printf '\nDone. No files or symlinks were created or modified.\n'
+printf 'You can now run GNU Stow.\n'
