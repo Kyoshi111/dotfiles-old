@@ -1,0 +1,8 @@
+[input.cursor]
+theme = "catppuccin-mocha-light-cursors"
+
+
+[[window_rule]]
+match.is_cast_target = true
+border_color_focused = "#fab387ff"
+border_color_unfocused = "#fab387ff"

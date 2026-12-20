@@ -1,0 +1,8 @@
+[input.cursor]
+theme = "catppuccin-latte-dark-cursors"
+
+
+[[window_rule]]
+match.is_cast_target = true
+border_color_focused = "#fe640bff"
+border_color_unfocused = "#fe640bff"

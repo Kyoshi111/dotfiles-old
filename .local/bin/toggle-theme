@@ -15,17 +15,12 @@ set_theme() {
     ln -sf "${theme}.kdl" ~/.config/niri/theme.kdl
 
     ln -sf "${theme}.css" ~/.config/waybar/colors.css
-    #pkill waybar
-    #niri msg action spawn -- waybar
 
     ln -sf "catppuccin-${theme}.toml" ~/.config/alacritty/colors.toml
     touch ~/.config/alacritty/alacritty.toml
 
     ln -sf "btop_${theme}.conf" ~/.config/btop/btop.conf
     killall -SIGUSR2 btop
-
-    #ln -sf "catppuccin-${theme}.css" ~/.config/swaync/style.css
-    #swaync-client --reload-css
 
     ln -sf "fuzzel_${theme}.ini" ~/.config/fuzzel/fuzzel.ini
 
@@ -37,10 +32,27 @@ set_theme() {
 
     ln -sf "config_${theme}" ~/.config/swaylock/config
 
+    noctalia msg theme-mode-set "$mode"
+    ln -sf "${theme}.toml" ~/.config/umbriel/theme.toml
+
+    icon_dir="$HOME/.local/share/icons/hicolor/64x64/apps"
+    icon_source="$HOME/projects/personal/firefly-icons/$mode"
+
+    mkdir -p "$icon_dir"
+
+    for icon in "$icon_source"/*.png; do
+        [ -e "$icon" ] || continue
+        ln -sf "$icon" "$icon_dir/$(basename "$icon")"
+    done
+
+    gtk-update-icon-cache -f -t "$HOME/.local/share/icons/hicolor"
+
+    # pkill waybar
+    # niri msg action spawn -- waybar
+    # ln -sf "catppuccin-${theme}.css" ~/.config/swaync/style.css
+    # swaync-client --reload-css
     # ln -sf "catppuccin_${theme}.toml" ~/.config/wayle/themes/catppuccin.toml
     # touch ~/.config/wayle/config.toml
-
-    noctalia msg theme-mode-set "$mode"
 }
 
 CURRENT=$(gsettings get org.gnome.desktop.interface color-scheme | tr -d "'")

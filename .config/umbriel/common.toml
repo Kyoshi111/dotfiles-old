@@ -2,7 +2,6 @@
 autostart = [
     "noctalia",
     "easyeffects --gapplication-service",
-    "flatpak run org.dpsoftware.FireflyLuciferin",
     "zen-browser",
     "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XDG_SESSION_DESKTOP QT_QPA_PLATFORMTHEME QT_STYLE_OVERRIDE GTK_USE_PORTAL",
 ]
@@ -14,7 +13,8 @@ SDL_VIDEODRIVER = "wayland"
 
 GTK_USE_PORTAL = "1"
 QT_QPA_PLATFORM = "wayland;xcb"
-QT_QPA_PLATFORMTHEME = "qt6ct"
+QT_QPA_PLATFORMTHEME = "gtk3"
+QT_STYLE_OVERRIDE = "kvantum"
 
 
 [appearance.blur]
@@ -29,16 +29,16 @@ track_layout = "window"
 
 
 [input.focus]
-follows_mouse = "sloppy" # "off", "sloppy", or "always"; always also refocuses after layout and workspace changes.
+follows_mouse = "sloppy"
 
 [input.cursor]
-theme = "catppuccin-mocha-dark-cursors"
 follows_focus = true
 
 
 [keybinds]
 "Mod+Pause" = { action = "spawn ~/.local/bin/pactl-swap-default-sink", repeat = false }
 "Mod+T" = { action = "spawn ~/.local/bin/toggle-theme", repeat = false }
+"Mod+Y" = { action = "spawn ~/.local/bin/toggle-throne", repeat = false }
 "Mod+E" = { action = "spawn luciole", repeat = false }
 
 "Mod+Return" = { action = "spawn alacritty", repeat = false }
@@ -179,11 +179,6 @@ background_render = true
 [[window_rule]]
 match.app_id = "^org.keepassxc.KeePassXC$"
 block_capture = true
-
-[[window_rule]]
-match.is_cast_target = true
-border_color_focused = "#ea76cbff"
-border_color_unfocused = "#ea76cbff"
 
 
 [[layer_rule]]

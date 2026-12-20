@@ -1,6 +1,7 @@
 [include]
 files = [
     "common.toml",
+    "theme.toml",
     "${HOST}.toml",
 ]
 
